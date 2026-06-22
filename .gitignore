@@ -1,0 +1,12 @@
+# Screenshots / mockups (heavy, not source)
+*.png
+shot-*
+mockup-*.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

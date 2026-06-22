@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>計數珠 mockup — 揀個 style</title>
+<style>
+  body {
+    margin: 0;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", system-ui, sans-serif;
+    background: #fafaf9;
+    color: #1f2937;
+  }
+  h1 { margin: 0 0 8px; font-size: 28px; }
+  .lead { color: #6b7280; margin-bottom: 28px; font-size: 15px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.06);
+    border: 2px solid transparent;
+    transition: border-color .2s;
+  }
+  .card:hover { border-color: #93c5fd; }
+  .card h2 { margin: 0 0 4px; font-size: 20px; }
+  .card .sub { color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+  .examples { display: flex; flex-direction: column; gap: 18px; }
+  .example-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px; border-radius: 12px; background: #f9fafb;
+  }
+  .example-row .label {
+    font-weight: 700; min-width: 80px; font-size: 18px;
+  }
+  .example-row .beads { flex: 1; }
+  .example-row .read { color: #6b7280; font-size: 13px; min-width: 90px; text-align: right; }
+  .vote {
+    margin-top: 28px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.06);
+    max-width: 1200px;
+  }
+  code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>計數珠 SVG 風格 mockup</h1>
+<div class="lead">
+  兩款我都畫埋,睇下邊款啱你學生。Style A 偏西方教育(Rekenrek),
+  Style B 偏中式算盤。留意 size / 顏色 / 形狀都係我嘅初稿,確認方向後我再 scale 到主 app。
+</div>
+
+<div class="grid">
+
+  <!-- Style A -->
+  <div class="card">
+    <h2>Style A · Rekenrek</h2>
+    <div class="sub">兩排 10 粒 · 紅 / 藍 · subitize 5 · 適合 0–10 / 加減</div>
+
+    <div class="examples">
+
+      <!-- 0 -->
+      <div class="example-row">
+        <div class="label">0</div>
+        <div class="beads">
+          <svg viewBox="0 0 220 56" width="100%" style="max-width:220px">
+            <rect x="2" y="2" width="216" height="52" rx="10" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+            <line x1="110" y1="6" x2="110" y2="50" stroke="#92400e" stroke-width="2"/>
+            <!-- 10 red on left, all parked -->
+            <g><circle cx="22" cy="28" r="10" fill="#dc2626"/><circle cx="46" cy="28" r="10" fill="#dc2626"/><circle cx="70" cy="28" r="10" fill="#dc2626"/><circle cx="94" cy="28" r="10" fill="#dc2626"/></g>
+            <g><circle cx="126" cy="28" r="10" fill="#2563eb"/><circle cx="150" cy="28" r="10" fill="#2563eb"/><circle cx="174" cy="28" r="10" fill="#2563eb"/><circle cx="198" cy="28" r="10" fill="#2563eb"/></g>
+          </svg>
+        </div>
+        <div class="read">零粒</div>
+      </div>
+
+      <!-- 3 -->
+      <div class="example-row">
+        <div class="label">3</div>
+        <div class="beads">
+          <svg viewBox="0 0 220 56" width="100%" style="max-width:220px">
+            <rect x="2" y="2" width="216" height="52" rx="10" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+            <line x1="110" y1="6" x2="110" y2="50" stroke="#92400e" stroke-width="2"/>
+            <!-- 3 red slid right -->
+            <circle cx="94" cy="28" r="10" fill="#dc2626"/>
+            <circle cx="118" cy="28" r="10" fill="#dc2626"/>
+            <circle cx="142" cy="28" r="10" fill="#dc2626"/>
+            <!-- 7 still parked -->
+            <circle cx="22" cy="28" r="10" fill="#dc2626" opacity=".25"/>
+            <circle cx="46" cy="28" r="10" fill="#dc2626" opacity=".25"/>
+            <circle cx="70" cy="28" r="10" fill="#dc2626" opacity=".25"/>
+            <circle cx="150" cy="28" r="10" fill="#2563eb" opacity=".25"/>
+            <circle cx="174" cy="28" r="10" fill="#2563eb" opacity=".25"/>
+            <circle cx="198" cy="28" r="10" fill="#2563eb" opacity=".25"/>
+          </svg>
+        </div>
+        <div class="read">三粒</div>
+      </div>
+
+      <!-- 7 -->
+      <div class="example-row">
+        <div class="label">7</div>
+        <div class="beads">
+          <svg viewBox="0 0 220 56" width="100%" style="max-width:220px">
+            <rect x="2" y="2" width="216" height="52" rx="10" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+            <line x1="110" y1="6" x2="110" y2="50" stroke="#92400e" stroke-width="2"/>
+            <!-- 5 red all slid, 2 blue slid -->
+            <circle cx="22" cy="28" r="10" fill="#dc2626"/>
+            <circle cx="46" cy="28" r="10" fill="#dc2626"/>
+            <circle cx="70" cy="28" r="10" fill="#dc2626"/>
+            <circle cx="94" cy="28" r="10" fill="#dc2626"/>
+            <circle cx="118" cy="28" r="10" fill="#dc2626"/>
+            <circle cx="142" cy="28" r="10" fill="#2563eb"/>
+            <circle cx="166" cy="28" r="10" fill="#2563eb"/>
+            <circle cx="198" cy="28" r="10" fill="#2563eb" opacity=".25"/>
+          </svg>
+        </div>
+        <div class="read">七粒(5+2)</div>
+      </div>
+
+      <!-- 12 (overflow) -->
+      <div class="example-row">
+        <div class="label">12</div>
+        <div class="beads">
+          <svg viewBox="0 0 320 56" width="100%" style="max-width:320px">
+            <text x="0" y="34" font-size="14" fill="#6b7280" font-weight="700">10:</text>
+            <g transform="translate(28,0)">
+              <rect x="2" y="2" width="216" height="52" rx="10" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+              <line x1="110" y1="6" x2="110" y2="50" stroke="#92400e" stroke-width="2"/>
+              <circle cx="22" cy="28" r="10" fill="#dc2626"/><circle cx="46" cy="28" r="10" fill="#dc2626"/><circle cx="70" cy="28" r="10" fill="#dc2626"/><circle cx="94" cy="28" r="10" fill="#dc2626"/><circle cx="118" cy="28" r="10" fill="#dc2626"/><circle cx="142" cy="28" r="10" fill="#dc2626"/><circle cx="166" cy="28" r="10" fill="#dc2626"/><circle cx="190" cy="28" r="10" fill="#dc2626"/>
+              <circle cx="126" cy="28" r="10" fill="#2563eb"/><circle cx="150" cy="28" r="10" fill="#2563eb"/>
+            </g>
+            <text x="260" y="34" font-size="14" fill="#6b7280" font-weight="700">+ 2</text>
+          </svg>
+        </div>
+        <div class="read">十加二</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Style B -->
+  <div class="card">
+    <h2>Style B · 算盤</h2>
+    <div class="sub">每檔 2 上 5 下 · 樑分隔 · 傳統中式 · 適合 ≥ 10</div>
+
+    <div class="examples">
+
+      <!-- 0 -->
+      <div class="example-row">
+        <div class="label">0</div>
+        <div class="beads">
+          <svg viewBox="0 0 220 70" width="100%" style="max-width:220px">
+            <rect x="2" y="2" width="216" height="66" rx="6" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+            <!-- 2 columns -->
+            <line x1="74" y1="6" x2="74" y2="64" stroke="#92400e" stroke-width="2"/>
+            <line x1="146" y1="6" x2="146" y2="64" stroke="#92400e" stroke-width="2"/>
+            <!-- beams (horizontal dividers) -->
+            <line x1="2" y1="22" x2="72" y2="22" stroke="#92400e" stroke-width="2"/>
+            <line x1="74" y1="22" x2="146" y2="22" stroke="#92400e" stroke-width="2"/>
+            <!-- parked: 2 upper top, 5 lower bottom, all faded -->
+            <ellipse cx="38" cy="13" rx="10" ry="6" fill="#16a34a" opacity=".25"/>
+            <ellipse cx="110" cy="13" rx="10" ry="6" fill="#16a34a" opacity=".25"/>
+            <circle cx="22" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+            <circle cx="38" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+            <circle cx="54" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+            <circle cx="94" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+            <circle cx="110" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+            <circle cx="126" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+          </svg>
+        </div>
+        <div class="read">空檔</div>
+      </div>
+
+      <!-- 3 -->
+      <div class="example-row">
+        <div class="label">3</div>
+        <div class="beads">
+          <svg viewBox="0 0 220 70" width="100%" style="max-width:220px">
+            <rect x="2" y="2" width="216" height="66" rx="6" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+            <line x1="74" y1="6" x2="74" y2="64" stroke="#92400e" stroke-width="2"/>
+            <line x1="146" y1="6" x2="146" y2="64" stroke="#92400e" stroke-width="2"/>
+            <!-- only first column active: 3 lower pushed up -->
+            <line x1="2" y1="22" x2="72" y2="22" stroke="#92400e" stroke-width="2"/>
+            <line x1="74" y1="22" x2="146" y2="22" stroke="#92400e" stroke-width="2"/>
+            <circle cx="22" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+            <circle cx="38" cy="32" r="6" fill="#dc2626"/>
+            <circle cx="54" cy="32" r="6" fill="#dc2626"/>
+            <circle cx="22" cy="32" r="6" fill="#dc2626"/>
+            <ellipse cx="110" cy="13" rx="10" ry="6" fill="#16a34a" opacity=".25"/>
+            <circle cx="94" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+            <circle cx="110" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+            <circle cx="126" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+          </svg>
+        </div>
+        <div class="read">三</div>
+      </div>
+
+      <!-- 7 -->
+      <div class="example-row">
+        <div class="label">7</div>
+        <div class="beads">
+          <svg viewBox="0 0 220 70" width="100%" style="max-width:220px">
+            <rect x="2" y="2" width="216" height="66" rx="6" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+            <line x1="74" y1="6" x2="74" y2="64" stroke="#92400e" stroke-width="2"/>
+            <line x1="146" y1="6" x2="146" y2="64" stroke="#92400e" stroke-width="2"/>
+            <line x1="2" y1="22" x2="72" y2="22" stroke="#92400e" stroke-width="2"/>
+            <line x1="74" y1="22" x2="146" y2="22" stroke="#92400e" stroke-width="2"/>
+            <!-- col 0 (=5): upper 2 down, lower none -->
+            <ellipse cx="22" cy="32" rx="10" ry="6" fill="#16a34a"/>
+            <ellipse cx="54" cy="32" rx="10" ry="6" fill="#16a34a"/>
+            <ellipse cx="38" cy="13" rx="10" ry="6" fill="#16a34a" opacity=".25"/>
+            <!-- col 1 (=2): lower 2 pushed up -->
+            <circle cx="94" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+            <circle cx="126" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+            <circle cx="94" cy="32" r="6" fill="#dc2626"/>
+            <circle cx="110" cy="32" r="6" fill="#dc2626"/>
+            <circle cx="126" cy="32" r="6" fill="#dc2626"/>
+            <ellipse cx="110" cy="13" rx="10" ry="6" fill="#16a34a" opacity=".25"/>
+          </svg>
+        </div>
+        <div class="read">七(5+2)</div>
+      </div>
+
+      <!-- 23 -->
+      <div class="example-row">
+        <div class="label">23</div>
+        <div class="beads">
+          <svg viewBox="0 0 220 70" width="100%" style="max-width:220px">
+            <rect x="2" y="2" width="216" height="66" rx="6" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>
+            <line x1="74" y1="6" x2="74" y2="64" stroke="#92400e" stroke-width="2"/>
+            <line x1="146" y1="6" x2="146" y2="64" stroke="#92400e" stroke-width="2"/>
+            <line x1="2" y1="22" x2="72" y2="22" stroke="#92400e" stroke-width="2"/>
+            <line x1="74" y1="22" x2="146" y2="22" stroke="#92400e" stroke-width="2"/>
+            <!-- col 0 (=2): upper 2 down -->
+            <ellipse cx="22" cy="32" rx="10" ry="6" fill="#16a34a"/>
+            <ellipse cx="54" cy="32" rx="10" ry="6" fill="#16a34a"/>
+            <ellipse cx="38" cy="13" rx="10" ry="6" fill="#16a34a" opacity=".25"/>
+            <!-- col 1 (=3): lower 3 up -->
+            <circle cx="94" cy="32" r="6" fill="#dc2626"/>
+            <circle cx="110" cy="32" r="6" fill="#dc2626"/>
+            <circle cx="126" cy="32" r="6" fill="#dc2626"/>
+            <circle cx="94" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+            <circle cx="110" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+            <circle cx="126" cy="50" r="6" fill="#dc2626" opacity=".25"/>
+            <ellipse cx="110" cy="13" rx="10" ry="6" fill="#16a34a" opacity=".25"/>
+          </svg>
+        </div>
+        <div class="read">二十三</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="vote">
+  <h3 style="margin-top:0">揀 / mix 方向:</h3>
+  <ul>
+    <li><b>Style A (Rekenrek)</b> — 兩排 10 粒,紅 5 / 藍 5,設計目標係 subitize(一眼認出 5 以內)。國際特殊教育常用。</li>
+    <li><b>Style B (算盤)</b> — 2 上 5 下,中式傳統,適合 ≥ 10 數值同乘除。</li>
+    <li><b>Mix 提案</b> — 細數(0–9)用 Style A,大數(10+)用 Style B + 兩位三檔算盤</li>
+  </ul>
+  <p>話我知揀邊個,我就改 <code>index.html</code>。順手會加 slider 調字 size / 掣 size,同移除 auto-problem。</p>
+</div>
+
+</body>
+</html>
